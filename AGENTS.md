@@ -40,3 +40,11 @@ Codex workflow:
 - Then implement.
 - Then polish.
 - Then audit performance.
+
+## Governance (Cross-Project Safety)
+- This repository controls only `gvintell-premium-web` (public marketing site).
+- Domain scope: `gvintell.com` and related landing/web routes.
+- Do not implement CRM features here; CRM belongs to `iagents00/Gvintell` (`app.gvintell.com`).
+- Do not implement Stratos features here; Stratos belongs to `iagents00/stratos-ai-application`.
+- GitHub is the source of truth: work in branch -> PR -> approval -> merge.
+- Never change production secrets or production deploy settings without explicit approved PR.
