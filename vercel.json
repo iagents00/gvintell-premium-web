@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/diagnostico",
+      "destination": "/app/diagnostico"
+    }
+  ]
+}

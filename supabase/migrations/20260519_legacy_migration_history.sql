@@ -1,0 +1,3 @@
+-- Placeholder for the existing gvintell-prod migration history entry.
+-- The live project already records version 20260519; this file preserves alignment
+-- so subsequent GVINTELL-only migrations can be applied without altering history.
