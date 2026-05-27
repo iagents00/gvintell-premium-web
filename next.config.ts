@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      { source: "/diagnostico", destination: "https://app.gvintell.com/diagnostico" }
+    ];
+  },
   async redirects() {
     return [
       {
