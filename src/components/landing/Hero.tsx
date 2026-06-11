@@ -2,6 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import Image from "next/image";
 import { TypewriterText } from "./TypewriterText";
 
 export function Hero() {
@@ -11,17 +12,21 @@ export function Hero() {
   const scale = useTransform(scrollYProgress, [0, 0.16], [1, 0.96]);
   const y = useTransform(scrollYProgress, [0, 0.16], [0, -80]);
   const linkedStyles = reducedMotion ? undefined : { opacity, scale, y };
-  const heroImageStyles = {
-    backgroundImage: "url('/hero-gvintell-orbit.png')",
-    backgroundPosition: "center center",
-    backgroundRepeat: "no-repeat",
-    backgroundSize: "cover",
-  } as const;
 
   return (
     <section className="relative flex min-h-screen items-center overflow-hidden pb-14 pt-24 sm:pb-16 sm:pt-28" id="top">
       <motion.div className="pointer-events-none absolute inset-0" style={linkedStyles}>
-        <div className="absolute inset-0 opacity-[0.96]" style={heroImageStyles} />
+        {/* Elemento LCP: next/image con priority (antes background-image de un PNG de 1.7MB sin optimizar) */}
+        <div className="absolute inset-0 opacity-[0.96]">
+          <Image
+            alt=""
+            className="object-cover object-center"
+            fill
+            priority
+            sizes="100vw"
+            src="/hero-gvintell-orbit.png"
+          />
+        </div>
         <div className="absolute left-1/2 top-[12%] h-[28rem] w-[52rem] max-w-[135vw] -translate-x-1/2 rounded-[50%] border border-[#9cddff]/30 blur-[0.4px] sm:h-[34rem] sm:w-[68rem]" />
         <div className="absolute left-1/2 top-[12%] h-[28rem] w-[52rem] max-w-[135vw] -translate-x-1/2 rotate-[62deg] rounded-[50%] border border-[#7fcfff]/18 blur-[0.5px] sm:h-[34rem] sm:w-[68rem]" />
         <div className="absolute left-1/2 top-[12%] h-[28rem] w-[52rem] max-w-[135vw] -translate-x-1/2 -rotate-[62deg] rounded-[50%] border border-[#7fcfff]/18 blur-[0.5px] sm:h-[34rem] sm:w-[68rem]" />

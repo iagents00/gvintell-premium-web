@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Artefactos locales que no van a git
+supabase/.temp/
+.playwright-cli/
