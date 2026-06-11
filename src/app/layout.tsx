@@ -22,9 +22,27 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://gvintell.com"),
   title: "GVINTELL | AI Operating Systems",
   description:
     "Arquitecturas IAOS que conectan datos, agentes y automatización para operar ventas, productividad y aprendizaje con inteligencia artificial.",
+  openGraph: {
+    type: "website",
+    url: "https://gvintell.com",
+    siteName: "GVINTELL",
+    title: "GVINTELL | AI Operating Systems",
+    description:
+      "Arquitecturas IAOS que conectan datos, agentes y automatización para operar ventas, productividad y aprendizaje con inteligencia artificial.",
+    images: [{ url: "/hero-gvintell-orbit.png", width: 1536, height: 1024 }],
+    locale: "es_ES",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GVINTELL | AI Operating Systems",
+    description:
+      "Arquitecturas IAOS que conectan datos, agentes y automatización para operar con inteligencia artificial.",
+    images: ["/hero-gvintell-orbit.png"],
+  },
 };
 
 export default function RootLayout({
